@@ -1,0 +1,20 @@
+table{
+    width: 20rem;
+    text-align: center;
+    border: 1px solid #fff;
+}
+
+thead{
+    background-color: #fff;
+}
+
+th{
+    color: rgb(34, 34, 34);
+    font-weight: 400
+}
+
+
+
+button, input{
+    color: #000
+}

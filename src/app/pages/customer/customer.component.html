@@ -1,0 +1,37 @@
+<h2>Administración de clientes</h2>
+
+<h3>Clientes registrados:</h3>
+<div>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let customer of customerList">
+                <td>{{customer.customerId}}</td>
+                <td>{{customer.name}}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<form [formGroup]="formCustomer">
+    <div>
+        <label>ID</label>
+        <input type="text" formControlName="customerId">
+    </div>
+    <div>
+        <label>Nombre</label>
+        <input type="text" formControlName="name">
+    </div>
+
+    <button type="submit" (click)="PostCustomer()">
+        Ejecutar
+    </button>
+    <button type="submit" (click)="PutCustomer()">
+        Editar
+    </button>
+</form>

@@ -1,0 +1,56 @@
+<h2>Administración de clientes</h2>
+
+<h3>Clientes registrados:</h3>
+<div>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nivel</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let log of logsList">
+                <td>{{log.id}}</td>
+                <td>{{log.level}}</td>
+                <td>{{log.timeStamp}}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h2>Registrar log</h2>
+<form [formGroup]="formLogs">
+    <div>
+        <label>ID</label>
+        <input type="text" formControlName="id">
+    </div>
+    <div>
+        <label>Mensaje</label>
+        <input type="text" formControlName="message">
+    </div>
+    <div>
+        <label>Plantilla de mensaje</label>
+        <input type="text" formControlName="messageTemplate">
+    </div>
+    <div>
+        <label>Nivel</label>
+        <input type="text" formControlName="level">
+    </div>
+    <div>
+        <label>Fecha</label>
+        <input type="text" formControlName="timeStamp">
+    </div>
+    <div>
+        <label>Excepcion</label>
+        <input type="text" formControlName="exception">
+    </div>
+    <div>
+        <label>Propiedades</label>
+        <input type="text" formControlName="properties">
+    </div>
+
+    <button type="submit" (click)="PostLogs()">Registrar</button>
+    <button type="submit" (click)="PutLogs()">Editar</button>
+</form>
