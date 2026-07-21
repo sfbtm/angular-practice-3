@@ -8,28 +8,12 @@ h3{
 }
 
 table{
-    border: 1px solid #fff;
+    border: 1px solid #000;
     text-align: center;
     width: 20rem;
 }
 
-thead {
-    background-color: #fff;
-}
-
-th{
-    color: rgb(34, 34, 34);
-    font-weight: 400
-}
 
 td{
     font-weight: 400;
-}
-
-input{
-    color: black;
-}
-
-button{
-    color: black;
 }

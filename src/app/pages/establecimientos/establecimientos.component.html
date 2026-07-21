@@ -1,0 +1,133 @@
+
+<h2>Establecimientos</h2>
+
+<div>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>NIT</th>
+                <th>Razon social</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let establecimiento of establecimientosLista">
+                <td>{{establecimiento.idEstablecimiento}}</td>
+                <td>{{establecimiento.nit}}</td>
+                <td>{{establecimiento.razonSocial}}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+
+<h2>Crear establecimiento</h2>
+
+<form [formGroup]="establecimientoForm">
+
+    <div>
+        <label>NIT:</label>
+        <input type="text" formControlName="nit">
+    </div>
+
+    <div>
+        <label>Razón social:</label>
+        <input type="text" formControlName="razonSocial">
+    </div>
+
+    <div>
+        <label>Descripción:</label>
+        <textarea formControlName="descripcion"></textarea>
+    </div>
+
+    <div>
+        <label>Teléfono:</label>
+        <input type="text" formControlName="telefono">
+    </div>
+
+    <div>
+        <label>Latitud:</label>
+        <input type="number" formControlName="latitud">
+    </div>
+
+    <div>
+        <label>Longitud:</label>
+        <input type="number" formControlName="longitud">
+    </div>
+
+    <div>
+        <label>Dirección:</label>
+        <input type="text" formControlName="direccion">
+    </div>
+
+    <div>
+        <label>Categoría:</label>
+        <input type="number" formControlName="categoriaId">
+    </div>
+
+    <div>
+        <label>Barrio:</label>
+        <input type="number" formControlName="barrioId">
+    </div>
+
+    <div>
+        <label>Imagen:</label>
+        <input type="text" formControlName="imagen">
+    </div>
+
+    <div>
+        <label>OSM ID:</label>
+        <input type="text" formControlName="osmId">
+    </div>
+
+    <h3>Horarios</h3>
+
+    <div formArrayName="horarios">
+
+
+            <div *ngFor="let horario of horarios.controls; let i = index"  [formGroupName]="i">
+
+                <div>
+                    <label>Día:</label>
+                    <select formControlName="diaSemana">
+                        <option value="LUNES">Lunes</option>
+                        <option value="MARTES">Martes</option>
+                        <option value="MIERCOLES">Miércoles</option>
+                        <option value="JUEVES">Jueves</option>
+                        <option value="VIERNES">Viernes</option>
+                        <option value="SABADO">Sábado</option>
+                        <option value="DOMINGO">Domingo</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Hora apertura:</label>
+                    <input type="time" formControlName="horaApertura">
+                </div>
+
+                <div>
+                    <label>Hora cierre:</label>
+                    <input type="time" formControlName="horaCierre">
+                </div>
+
+                <div>
+                    <label>
+                        <input type="checkbox" formControlName="cerrado">
+                        Cerrado
+                    </label>
+                </div>
+
+            </div>
+
+    </div>
+
+    <button type="button" (click)="agregarHorario()">
+        Agregar horario
+    </button>
+
+    <button type="submit" (click)="PostEstablecimientos()">
+        Crear establecimiento
+    </button>
+
+</form>

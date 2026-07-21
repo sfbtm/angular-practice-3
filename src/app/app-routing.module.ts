@@ -1,18 +1,23 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { CustomerComponent } from './pages/customer/customer.component';
-import { LogsComponent } from './pages/logs/logs.component';
+import { LoginComponent } from './auth/login/login.component';
+import { authGuard } from './custom/auth.guard';
 
 const routes: Routes = [
   {
-    path: "customers",
-    component: CustomerComponent
+    path: "",
+    component: LoginComponent,
+    pathMatch: 'full'
   },
   {
-    path: "logs",
-    component: LogsComponent
+    path: "login",
+    component: LoginComponent
+  },
+  {
+    path: 'pages',
+    loadChildren: () =>
+      import('./pages/pages.module').then(m => m.PagesModule)
   }
-  
 ];
 
 @NgModule({

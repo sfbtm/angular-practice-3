@@ -1,3 +1,3 @@
 export const environment = {
-    url: 'http://localhost:5002/'
+    url: 'http://192.168.50.32:8081/'
 };

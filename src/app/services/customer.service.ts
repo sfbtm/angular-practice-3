@@ -8,8 +8,8 @@ import { Customer } from '../interfaces/customer/customer';
   providedIn: 'root'
 })
 export class CustomerService {
-  http = inject(HttpClient);
-  url = environment.url + 'Customer';
+ private http = inject(HttpClient);
+ private url = environment.url + 'Customer';
 
   constructor() { }
 
